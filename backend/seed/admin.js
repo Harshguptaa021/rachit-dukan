@@ -1,0 +1,10 @@
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import mongoose from 'mongoose';
+import { Admin } from '../models/index.js';
+const { MONGO_URI, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+if (!ADMIN_EMAIL || (ADMIN_PASSWORD || '').length < 10) throw new Error('Set ADMIN_EMAIL and a 10+ character ADMIN_PASSWORD in .env');
+await mongoose.connect(MONGO_URI);
+await Admin.updateOne({ email: ADMIN_EMAIL.toLowerCase() }, { passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12) }, { upsert: true });
+console.log('Admin ready');
+await mongoose.disconnect();

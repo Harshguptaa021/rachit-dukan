@@ -1,0 +1,7 @@
+@import "tailwindcss";
+body { font-family: Outfit, Arial, sans-serif; background: #f6f8fb; color: #172334; }
+.btn { background: #12448f; color: #fff; border-radius: 999px; padding: .6rem 1.1rem; font-weight: 600; display: inline-block; cursor: pointer; }
+.btn:disabled { opacity: .45; }
+.btn2 { background: #fff; color: #0b1f44; border: 1px solid #0b1f44; }
+.box { background: #fff; border: 1px solid #dfe6ee; border-radius: 18px; padding: 1rem; }
+.input { width: 100%; border: 1px solid #dfe6ee; border-radius: 8px; padding: .6rem; background: #fff; color: #172334; }
